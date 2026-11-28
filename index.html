@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Malu! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #2b1055 0%, #120428 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Nunito', sans-serif;
+            position: relative;
+        }
+
+        /* Background twinkling stars */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite ease-in-out alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Tap Instruction */
+        .instruction {
+            color: #ffd166;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            animation: pulse 1.5s infinite;
+            z-index: 10;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* Cartoon Gift Box Container */
+        .gift-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            cursor: pointer;
+            z-index: 10;
+            animation: bounceBox 2s infinite ease-in-out;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-container:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes bounceBox {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(-3deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-8px) rotate(3deg); }
+        }
+
+        /* Gift Box Base */
+        .box-body {
+            position: absolute;
+            bottom: 0;
+            width: 160px;
+            height: 120px;
+            left: 10px;
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            border: 4px solid #1a0b2e;
+            border-radius: 0 0 16px 16px;
+            box-shadow: inset -15px 0 0 rgba(0,0,0,0.15), 0 15px 30px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+
+        /* Vertical Ribbon on Box */
+        .box-body::before {
+            content: '';
+            position: absolute;
+            width: 32px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffd166;
+            border-left: 4px solid #1a0b2e;
+            border-right: 4px solid #1a0b2e;
+        }
+
+        /* Cartoon Cute Eyes on Box */
+        .box-face {
+            position: absolute;
+            top: 45px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 22px;
+            z-index: 2;
+        }
+
+        .eye {
+            width: 16px;
+            height: 20px;
+            background: #1a0b2e;
+            border-radius: 50%;
+            position: relative;
+            animation: blink 3.5s infinite;
+        }
+
+        .eye::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        @keyframes blink {
+            0%, 94%, 100% { transform: scaleY(1); }
+            97% { transform: scaleY(0.1); }
+        }
+
+        /* Gift Box Lid */
+        .box-lid {
+            position: absolute;
+            top: 32px;
+            width: 180px;
+            height: 36px;
+            background: linear-gradient(135deg, #ff758f, #ff4d6d);
+            border: 4px solid #1a0b2e;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+            z-index: 3;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .box-lid::before {
+            content: '';
+            position: absolute;
+            width: 36px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffd166;
+            border-left: 4px solid #1a0b2e;
+            border-right: 4px solid #1a0b2e;
+        }
+
+        /* Cartoon Bow on Lid */
+        .bow-left, .bow-right {
+            position: absolute;
+            top: -28px;
+            width: 45px;
+            height: 32px;
+            background: #ffd166;
+            border: 4px solid #1a0b2e;
+            border-radius: 50% 50% 0 50%;
+        }
+
+        .bow-left {
+            left: 42px;
+            transform: rotate(-15deg);
+        }
+
+        .bow-right {
+
